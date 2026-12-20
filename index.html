@@ -1,1517 +1,200 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>snortraps — Developer & Artist</title>
-    <meta name="description" content="snortraps — independent developer, graphics artist, moderator, and creator specializing in Roblox game development, modular systems, anti-cheat, UI, graphics, moderation, and music. Currently developing Beyond the Bite, an asymmetrical round-based survival horror Roblox experience.">
-    <meta name="theme-color" content="#080808">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: #080808;
-            color: #f5f5f5;
-            font-family: Inter, Arial, Helvetica, sans-serif;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        /* ---------- NAVIGATION ---------- */
-
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 72px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 7%;
-            background: rgba(8, 8, 8, 0.78);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-            z-index: 1000;
-        }
-
-        .logo {
-            font-size: 20px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
-
-        .logo span {
-            color: #777;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: #999;
-            font-size: 14px;
-            transition: 0.25s ease;
-        }
-
-        .nav-links a:hover {
-            color: #fff;
-        }
-
-        /* ---------- HERO ---------- */
-
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 120px 7% 80px;
-            position: relative;
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            width: 500px;
-            height: 500px;
-            left: -250px;
-            top: 20%;
-            background: rgba(255,255,255,0.035);
-            filter: blur(120px);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .hero-content {
-            max-width: 950px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .eyebrow {
-            color: #777;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 22px;
-        }
-
-        .hero h1 {
-            font-size: clamp(60px, 12vw, 150px);
-            line-height: 0.85;
-            letter-spacing: -8px;
-            font-weight: 900;
-            margin-bottom: 35px;
-        }
-
-        .hero h1 span {
-            color: #555;
-        }
-
-        .hero-description {
-            max-width: 750px;
-            color: #999;
-            font-size: 18px;
-            margin-bottom: 38px;
-        }
-
-        .buttons {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .button {
-            padding: 13px 21px;
-            border: 1px solid #292929;
-            border-radius: 7px;
-            font-size: 14px;
-            font-weight: 600;
-            transition: 0.25s ease;
-        }
-
-        .button.primary {
-            background: #f5f5f5;
-            color: #080808;
-            border-color: #f5f5f5;
-        }
-
-        .button:hover {
-            transform: translateY(-2px);
-            border-color: #555;
-        }
-
-        .button.primary:hover {
-            background: #ddd;
-        }
-
-        /* ---------- GENERAL ---------- */
-
-        section {
-            padding: 120px 7%;
-            border-top: 1px solid rgba(255,255,255,0.06);
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 30px;
-            margin-bottom: 55px;
-        }
-
-        .section-number {
-            color: #555;
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .section-title {
-            font-size: clamp(35px, 5vw, 65px);
-            letter-spacing: -3px;
-            line-height: 1;
-        }
-
-        .section-description {
-            max-width: 500px;
-            color: #777;
-            font-size: 15px;
-        }
-
-        /* ---------- ABOUT ---------- */
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 70px;
-        }
-
-        .about-text {
-            color: #aaa;
-            font-size: 18px;
-            max-width: 650px;
-        }
-
-        .about-text p + p {
-            margin-top: 22px;
-        }
-
-        .facts {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .fact {
-            border: 1px solid #1c1c1c;
-            padding: 25px;
-            border-radius: 8px;
-            background: #0b0b0b;
-        }
-
-        .fact h3 {
-            font-size: 14px;
-            margin-bottom: 7px;
-        }
-
-        .fact p {
-            color: #666;
-            font-size: 13px;
-        }
-
-        /* ---------- EXPERIENCE ---------- */
-
-        .experience {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-        }
-
-        .experience-card {
-            border: 1px solid #1c1c1c;
-            border-radius: 10px;
-            padding: 35px;
-            background: #0b0b0b;
-        }
-
-        .experience-card h3 {
-            font-size: 24px;
-            letter-spacing: -1px;
-            margin-bottom: 15px;
-        }
-
-        .experience-card p {
-            color: #777;
-            font-size: 15px;
-        }
-
-        .experience-card ul {
-            margin-top: 20px;
-            padding-left: 18px;
-            color: #888;
-        }
-
-        .experience-card li {
-            margin-bottom: 8px;
-        }
-
-        /* ---------- MODERATION ---------- */
-
-        .moderation {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-        }
-
-        .moderation-card {
-            border: 1px solid #1c1c1c;
-            border-radius: 10px;
-            padding: 35px;
-            background: #0b0b0b;
-        }
-
-        .moderation-card h3 {
-            font-size: 24px;
-            letter-spacing: -1px;
-            margin-bottom: 8px;
-        }
-
-        .moderation-card .role {
-            color: #555;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 18px;
-        }
-
-        .moderation-card p {
-            color: #777;
-            font-size: 15px;
-        }
-
-        .moderation-card ul {
-            margin-top: 20px;
-            padding-left: 18px;
-            color: #888;
-        }
-
-        .moderation-card li {
-            margin-bottom: 8px;
-        }
-
-        .moderation-summary {
-            grid-column: 1 / -1;
-            border: 1px solid #1c1c1c;
-            border-radius: 10px;
-            padding: 40px;
-            background: linear-gradient(145deg, #101010, #090909);
-        }
-
-        .moderation-summary h3 {
-            font-size: 30px;
-            letter-spacing: -1px;
-            margin-bottom: 14px;
-        }
-
-        .moderation-summary p {
-            color: #777;
-            max-width: 800px;
-            font-size: 16px;
-        }
-
-        /* ---------- PROJECTS ---------- */
-
-        .projects {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-        }
-
-        .project {
-            min-height: 390px;
-            border: 1px solid #1c1c1c;
-            border-radius: 10px;
-            padding: 35px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            background: linear-gradient(145deg, #101010, #090909);
-            transition: 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project::after {
-            content: "";
-            position: absolute;
-            width: 250px;
-            height: 250px;
-            right: -100px;
-            top: -100px;
-            background: rgba(255,255,255,0.025);
-            border-radius: 50%;
-            filter: blur(50px);
-        }
-
-        .project:hover {
-            transform: translateY(-5px);
-            border-color: #333;
-        }
-
-        .project-top {
-            position: relative;
-            z-index: 2;
-        }
-
-        .project-tag {
-            display: inline-block;
-            color: #777;
-            border: 1px solid #282828;
-            padding: 5px 9px;
-            border-radius: 5px;
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 25px;
-        }
-
-        .project h3 {
-            font-size: 38px;
-            letter-spacing: -2px;
-            margin-bottom: 12px;
-        }
-
-        .project p {
-            color: #777;
-            max-width: 500px;
-        }
-
-        .project-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: #555;
-            font-size: 12px;
-            position: relative;
-            z-index: 2;
-            margin-top: 30px;
-        }
-
-        /* ---------- MUSIC ---------- */
-
-        .music-card {
-            border: 1px solid #1c1c1c;
-            border-radius: 10px;
-            padding: 45px;
-            background: #0b0b0b;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 40px;
-        }
-
-        .music-info h3 {
-            font-size: 50px;
-            letter-spacing: -3px;
-            margin-bottom: 10px;
-        }
-
-        .music-info p {
-            color: #777;
-            max-width: 550px;
-        }
-
-        .music-button {
-            white-space: nowrap;
-        }
-
-        /* ---------- SKILLS ---------- */
-
-        .skills {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-        }
-
-        .skill-category {
-            padding: 30px;
-            border: 1px solid #1c1c1c;
-            border-radius: 8px;
-            background: #0b0b0b;
-        }
-
-        .skill-category h3 {
-            margin-bottom: 22px;
-            font-size: 16px;
-        }
-
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-        }
-
-        .skill {
-            border: 1px solid #252525;
-            padding: 7px 10px;
-            border-radius: 5px;
-            color: #777;
-            font-size: 12px;
-        }
-
-        /* ---------- CONTACT ---------- */
-
-        .contact {
-            text-align: center;
-            padding-top: 160px;
-            padding-bottom: 160px;
-        }
-
-        .contact h2 {
-            font-size: clamp(50px, 9vw, 110px);
-            letter-spacing: -6px;
-            line-height: 0.9;
-            margin-bottom: 30px;
-        }
-
-        .contact p {
-            color: #777;
-            max-width: 500px;
-            margin: 0 auto 35px;
-        }
-
-        .socials {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        /* ---------- FOOTER ---------- */
-
-        footer {
-            border-top: 1px solid rgba(255,255,255,0.06);
-            padding: 25px 7%;
-            display: flex;
-            justify-content: space-between;
-            color: #444;
-            font-size: 12px;
-        }
-
-        /* ---------- MOBILE ---------- */
-
-        @media (max-width: 800px) {
-
-            nav {
-                padding: 0 5%;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .hero {
-                padding-left: 5%;
-                padding-right: 5%;
-            }
-
-            .hero h1 {
-                letter-spacing: -5px;
-            }
-
-            section {
-                padding: 85px 5%;
-            }
-
-            .section-header {
-                display: block;
-            }
-
-            .section-description {
-                margin-top: 20px;
-            }
-
-            .about-grid,
-            .experience,
-            .moderation,
-            .projects,
-            .skills {
-                grid-template-columns: 1fr;
-            }
-
-            .moderation-summary {
-                grid-column: auto;
-            }
-
-            .facts {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .music-card {
-                display: block;
-                padding: 30px;
-            }
-
-            .music-button {
-                display: inline-block;
-                margin-top: 25px;
-            }
-
-            .contact h2 {
-                letter-spacing: -4px;
-            }
-
-            footer {
-                padding: 25px 5%;
-            }
-        }
-
-        @media (max-width: 450px) {
-
-            .facts {
-                grid-template-columns: 1fr;
-            }
-
-            .hero h1 {
-                font-size: 70px;
-            }
-
-            .project h3 {
-                font-size: 32px;
-            }
-
-            .music-info h3 {
-                font-size: 40px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="snortraps — independent developer, graphics artist, moderator, and creator specializing in Roblox development, visual design, community management, and music.">
+<meta name="theme-color" content="#080808">
+<title>snortraps — Developer & Artist</title>
+<style>
+:root{--bg:#080808;--panel:#0d0d0d;--line:#202020;--muted:#858585;--text:#f5f5f5;--accent:#d8d8d8}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--text);font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;inset:0 0 auto;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:rgba(8,8,8,.86);backdrop-filter:blur(18px);border-bottom:1px solid #ffffff0d;z-index:1000}
+.logo{font-size:20px;font-weight:850;letter-spacing:-.7px}.logo span{color:#777}
+.nav-links{display:flex;gap:24px;list-style:none}.nav-links a{font-size:13px;color:#999;transition:.2s}.nav-links a:hover{color:#fff}
+.hero{min-height:100vh;display:flex;align-items:center;padding:125px 7% 85px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:550px;height:550px;left:-300px;top:15%;background:#ffffff09;filter:blur(110px);border-radius:50%}
+.hero-content{max-width:970px;position:relative;z-index:1}
+.eyebrow,.section-number,.project-tag,.role{font-size:11px;text-transform:uppercase;letter-spacing:2px;font-weight:700}
+.eyebrow{color:#777;margin-bottom:22px;letter-spacing:4px}
+.hero h1{font-size:clamp(65px,12vw,150px);line-height:.88;letter-spacing:-.085em;font-weight:900;margin-bottom:35px}
+.hero h1 span{color:#555}
+.hero-description{max-width:760px;color:#999;font-size:18px;margin-bottom:35px}
+.buttons,.socials{display:flex;gap:12px;flex-wrap:wrap}
+.button{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border:1px solid #303030;border-radius:7px;font-size:13px;font-weight:650;transition:.22s;background:transparent;color:#eee;cursor:pointer}
+.button:hover{transform:translateY(-2px);border-color:#666}
+.button.primary{background:#f1f1f1;color:#080808;border-color:#f1f1f1}.button.primary:hover{background:#d7d7d7}
+section{padding:110px 7%;border-top:1px solid #ffffff0d}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:48px;padding-bottom:25px;border-bottom:1px solid #191919}
+.section-number{color:#555;margin-bottom:9px}
+.section-title{font-size:clamp(36px,5vw,65px);letter-spacing:-.065em;line-height:1.05}
+.section-description{max-width:500px;color:#777;font-size:14px}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:65px}
+.about-text{color:#aaa;font-size:16px;max-width:700px}.about-text p+p{margin-top:19px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.fact,.experience-card,.moderation-card,.skill-category,.review-card{border:1px solid var(--line);border-radius:10px;background:var(--panel);transition:border-color .25s,transform .25s}
+.fact{padding:23px}.fact:hover,.experience-card:hover,.moderation-card:hover,.skill-category:hover,.review-card:hover{border-color:#3b3b3b;transform:translateY(-3px)}
+.fact h3{font-size:14px;margin-bottom:5px}.fact p{font-size:12px;color:#707070}
+.experience,.moderation,.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.experience-card,.moderation-card{padding:30px}
+.experience-card h3,.moderation-card h3{font-size:23px;letter-spacing:-.8px;margin-bottom:12px}
+.experience-card p,.moderation-card p{color:#858585;font-size:14px}
+.experience-card ul,.moderation-card ul{margin:17px 0 0;padding-left:18px;color:#999;font-size:13px}
+.experience-card li,.moderation-card li{margin:5px 0}
+.moderation-summary{grid-column:1/-1;padding:35px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#111,#090909)}
+.moderation-summary h3{font-size:28px;letter-spacing:-1px;margin-bottom:10px}.moderation-summary p{max-width:850px;color:#858585;font-size:15px}
+.role{color:#666;font-size:10px;letter-spacing:1.5px;margin-bottom:15px}
+.project{min-height:370px;padding:30px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#111,#090909);display:flex;flex-direction:column;justify-content:space-between;transition:.25s}
+.project:hover{transform:translateY(-4px);border-color:#444}
+.project-tag{display:inline-block;color:#888;border:1px solid #303030;padding:5px 9px;border-radius:5px;font-size:9px;letter-spacing:1.3px;margin-bottom:20px}
+.project h3{font-size:36px;letter-spacing:-1.8px;margin-bottom:12px}.project p{color:#858585;font-size:14px}
+.project-bottom{display:flex;justify-content:space-between;color:#666;font-size:11px;margin-top:25px}
+.music-card{padding:38px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;justify-content:space-between;align-items:center;gap:30px}
+.music-info h3{font-size:46px;letter-spacing:-2.5px;margin-bottom:8px}.music-info p{color:#858585;max-width:570px;font-size:14px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.skill-category{padding:25px}.skill-category h3{font-size:15px;margin-bottom:17px}
+.skill-list{display:flex;flex-wrap:wrap;gap:7px}.skill{padding:6px 9px;border:1px solid #292929;border-radius:5px;color:#888;font-size:11px}
+.reviews-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.review-card{padding:30px;background:linear-gradient(145deg,#111,#090909)}
+.review-stars{color:#e5bd70;font-size:19px;letter-spacing:4px;margin-bottom:20px}
+.review-card blockquote{color:#ccc;font-size:16px;line-height:1.8;margin-bottom:25px}
+.review-author{display:flex;align-items:center;gap:12px}
+.review-avatar{width:42px;height:42px;display:grid;place-items:center;background:#202020;border:1px solid #383838;border-radius:50%;font-size:12px;font-weight:800}
+.review-author h3{font-size:14px}.review-author span{font-size:11px;color:#777}
+.review-rating{margin-top:20px;color:#777;font-size:10px;text-transform:uppercase;letter-spacing:1.2px}
+.review-submit{margin-top:25px;padding:35px;border:1px solid var(--line);border-radius:10px;background:#0b0b0b}
+.review-submit-heading{margin-bottom:25px}.review-submit-heading h3{font-size:32px;letter-spacing:-1.2px;margin:8px 0}.review-submit-heading p{max-width:600px;color:#858585;font-size:14px}
+.review-form{display:grid;gap:16px;max-width:650px}
+.review-input-group{display:flex;flex-direction:column;gap:7px}
+.review-input-group label{font-size:12px;color:#aaa;font-weight:650}
+.review-input-group input,.review-input-group select,.review-input-group textarea{width:100%;padding:13px;color:#eee;background:#101010;border:1px solid #303030;border-radius:7px;font:inherit;font-size:13px;outline:none}
+.review-input-group input:focus,.review-input-group select:focus,.review-input-group textarea:focus{border-color:#777}
+.review-input-group textarea{resize:vertical;min-height:125px}
+.review-disclaimer{font-size:11px;color:#626262}
+.contact{text-align:center;padding-top:145px;padding-bottom:145px}
+.contact h2{font-size:clamp(50px,9vw,105px);letter-spacing:-.075em;line-height:.95;margin:20px 0 25px}
+.contact p{max-width:520px;color:#858585;margin:0 auto 30px;font-size:14px}
+.socials{justify-content:center}
+footer{border-top:1px solid #ffffff0d;padding:23px 7%;display:flex;justify-content:space-between;color:#555;font-size:11px}
+::selection{background:#eee;color:#080808}
+@media(max-width:900px){.nav-links{gap:13px}.nav-links a{font-size:11px}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.about-grid{gap:35px}}
+@media(max-width:700px){nav{padding:0 5%}.nav-links{display:none}.hero{padding-left:5%;padding-right:5%}.hero h1{letter-spacing:-.07em}section{padding:80px 5%}.section-header{display:block}.section-description{margin-top:15px}.about-grid,.experience,.moderation,.projects,.skills,.reviews-grid{grid-template-columns:1fr}.moderation-summary{grid-column:auto}.music-card{display:block;padding:27px}.music-button{margin-top:22px}.review-submit{padding:25px}.contact h2{letter-spacing:-.06em}footer{padding:22px 5%}}
+@media(max-width:430px){.facts{grid-template-columns:1fr 1fr}.hero h1{font-size:68px}.project h3{font-size:31px}.music-info h3{font-size:38px}.fact{padding:17px}}
+</style>
 </head>
-
 <body>
-
-    <!-- NAVIGATION -->
-
-    <nav>
-
-        <a href="#" class="logo">
-            snortraps<span>.</span>
-        </a>
-
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#moderation">Moderation</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#music">Music</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-
-    </nav>
-
-
-    <!-- HERO -->
-
-    <header class="hero">
-
-        <div class="hero-content">
-
-            <div class="eyebrow">
-                Developer · Graphics Artist · Moderator · Creator
-            </div>
-
-            <h1>
-                snortraps<span>.</span>
-            </h1>
-
-            <p class="hero-description">
-                Independent developer, graphics artist, and community
-                staff member with 3+ years of programming experience,
-                6 years of graphics experience, and 6 years of staffing
-                and moderation experience across games and Discord
-                communities.
-            </p>
-
-            <div class="buttons">
-
-                <a href="#projects" class="button primary">
-                    View my work
-                </a>
-
-                <a href="#contact" class="button">
-                    Get in touch
-                </a>
-
-            </div>
-
-        </div>
-
-    </header>
-
-
-    <!-- ABOUT -->
-
-    <section id="about">
-
-        <div class="section-header">
-
-            <div>
-                <div class="section-number">01 / ABOUT</div>
-                <h2 class="section-title">Who I am.</h2>
-            </div>
-
-            <p class="section-description">
-                A developer, graphics artist, moderator, and creator
-                combining programming, game development, visual design,
-                community management, and creative technology.
-            </p>
-
-        </div>
-
-        <div class="about-grid">
-
-            <div class="about-text">
-
-                <p>
-                    I'm <strong>snortraps</strong>, an independent
-                    developer, graphics artist, moderator, and creator
-                    with over three years of computer programming
-                    experience and approximately six years of graphics
-                    experience.
-                </p>
-
-                <p>
-                    My strongest practical development experience comes
-                    from building multiplayer Roblox experiences and
-                    developing systems that have to work together in
-                    real production environments.
-                </p>
-
-                <p>
-                    Rather than only learning programming through
-                    isolated exercises, I've spent significant time
-                    applying it to actual projects — debugging systems,
-                    designing architectures, handling client/server
-                    communication, developing gameplay mechanics,
-                    implementing security systems, and improving
-                    projects as they grow.
-                </p>
-
-                <p>
-                    I primarily work with <strong>Luau</strong>, while
-                    also programming with <strong>Python</strong>,
-                    <strong>CSS</strong>, and <strong>C++</strong>.
-                </p>
-
-                <p>
-                    Alongside programming, I've spent around
-                    <strong>6 years working with graphics</strong>,
-                    creating visual assets, UI elements, menu icons,
-                    interfaces, and other digital artwork for games
-                    and online projects.
-                </p>
-
-                <p>
-                    I've also spent approximately
-                    <strong>6 years staffing and moderating games and
-                    Discord communities</strong>, giving me experience
-                    with community management, rule enforcement,
-                    support, conflict resolution, and handling
-                    moderation situations.
-                </p>
-
-            </div>
-
-            <div class="facts">
-
-                <div class="fact">
-                    <h3>3+ Years</h3>
-                    <p>Computer programming experience</p>
-                </div>
-
-                <div class="fact">
-                    <h3>6 Years</h3>
-                    <p>Graphics & digital art experience</p>
-                </div>
-
-                <div class="fact">
-                    <h3>6 Years</h3>
-                    <p>Staffing & moderation experience</p>
-                </div>
-
-                <div class="fact">
-                    <h3>Luau</h3>
-                    <p>Primary development language</p>
-                </div>
-
-                <div class="fact">
-                    <h3>Game Development</h3>
-                    <p>Practical multiplayer development</p>
-                </div>
-
-                <div class="fact">
-                    <h3>Community</h3>
-                    <p>Game & Discord moderation</p>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- DEVELOPMENT EXPERIENCE -->
-
-    <section id="experience">
-
-        <div class="section-header">
-
-            <div>
-                <div class="section-number">02 / DEVELOPMENT</div>
-                <h2 class="section-title">How I develop.</h2>
-            </div>
-
-            <p class="section-description">
-                Practical experience gained from building,
-                maintaining, designing, and improving real projects.
-            </p>
-
-        </div>
-
-
-        <div class="experience">
-
-            <!-- MODULAR SYSTEMS -->
-
-            <div class="experience-card">
-
-                <h3>Modular Systems</h3>
-
-                <p>
-                    I design systems around reusable modules instead of
-                    putting entire features into large, difficult-to-
-                    maintain scripts.
-                </p>
-
-                <ul>
-                    <li>Reusable ModuleScripts</li>
-                    <li>Separated gameplay systems</li>
-                    <li>Configurable components</li>
-                    <li>Maintainable code structure</li>
-                    <li>Scalable feature architecture</li>
-                </ul>
-
-            </div>
-
-
-            <!-- ANTI CHEAT -->
-
-            <div class="experience-card">
-
-                <h3>Anti-Cheat & Security</h3>
-
-                <p>
-                    I've worked with multiplayer security and
-                    anti-cheat concepts, focusing on server-side
-                    validation and reducing the amount of trust placed
-                    in the client.
-                </p>
-
-                <ul>
-                    <li>Server-side validation</li>
-                    <li>RemoteEvent security</li>
-                    <li>Suspicious behavior detection</li>
-                    <li>Client/server trust boundaries</li>
-                    <li>Exploit-resistant gameplay systems</li>
-                </ul>
-
-            </div>
-
-
-            <!-- MULTIPLAYER -->
-
-            <div class="experience-card">
-
-                <h3>Multiplayer Architecture</h3>
-
-                <p>
-                    Building multiplayer games has given me practical
-                    experience working with client/server communication
-                    and designing systems that remain authoritative
-                    on the server.
-                </p>
-
-                <ul>
-                    <li>RemoteEvents</li>
-                    <li>RemoteFunctions</li>
-                    <li>Server-authoritative gameplay</li>
-                    <li>Player state management</li>
-                    <li>Round and match systems</li>
-                </ul>
-
-            </div>
-
-
-            <!-- GAMEPLAY -->
-
-            <div class="experience-card">
-
-                <h3>Gameplay Engineering</h3>
-
-                <p>
-                    I've built and maintained interconnected gameplay
-                    systems including weapons, loadouts, movement,
-                    rounds, queues, objectives, UI, and other mechanics.
-                </p>
-
-                <ul>
-                    <li>Weapon systems</li>
-                    <li>Loadout systems</li>
-                    <li>Round management</li>
-                    <li>Queue systems</li>
-                    <li>Gameplay UI</li>
-                </ul>
-
-            </div>
-
-
-            <!-- GRAPHICS -->
-
-            <div class="experience-card">
-
-                <h3>Graphics & UI Design</h3>
-
-                <p>
-                    I've been creating graphics and digital artwork for
-                    around six years, with practical experience creating
-                    assets for games and online projects.
-                </p>
-
-                <ul>
-                    <li>Game UI graphics</li>
-                    <li>Menu icons</li>
-                    <li>Interface assets</li>
-                    <li>Digital artwork</li>
-                    <li>Visual direction</li>
-                </ul>
-
-            </div>
-
-
-            <!-- FAULTLINE GRAPHICS -->
-
-            <div class="experience-card">
-
-                <h3>FAULTLINE — Graphics</h3>
-
-                <p>
-                    Alongside development on FAULTLINE, I worked on
-                    the game's visual assets and interface graphics,
-                    contributing graphics used throughout the game's
-                    menus and systems.
-                </p>
-
-                <ul>
-                    <li>Menu icons</li>
-                    <li>Game interface graphics</li>
-                    <li>UI assets</li>
-                    <li>Visual consistency</li>
-                    <li>Graphic asset production</li>
-                </ul>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- MODERATION EXPERIENCE -->
-
-    <section id="moderation">
-
-        <div class="section-header">
-
-            <div>
-                <div class="section-number">03 / MODERATION</div>
-                <h2 class="section-title">Community experience.</h2>
-            </div>
-
-            <p class="section-description">
-                Six years of experience staffing and moderating
-                Roblox games and Discord communities.
-            </p>
-
-        </div>
-
-
-        <div class="moderation">
-
-            <!-- SUMMARY -->
-
-            <div class="moderation-summary">
-
-                <h3>6+ Years of Staffing & Moderation</h3>
-
-                <p>
-                    I've been involved in staffing and moderating
-                    games and Discord communities for approximately
-                    six years. My experience includes enforcing
-                    community rules, handling reports and tickets,
-                    resolving conflicts, assisting players, reviewing
-                    situations, and helping maintain organized and
-                    welcoming communities.
-                </p>
-
-            </div>
-
-
-            <!-- CONVERGENCE -->
-
-            <div class="moderation-card">
-
-                <h3>Convergence</h3>
-
-                <div class="role">
-                    Former Moderator · 1 Year
-                </div>
-
-                <p>
-                    Served as a moderator for Convergence on Roblox,
-                    gaining experience handling community moderation,
-                    player reports, rule enforcement, and day-to-day
-                    staff responsibilities.
-                </p>
-
-                <ul>
-                    <li>Player moderation</li>
-                    <li>Rule enforcement</li>
-                    <li>Reports & investigations</li>
-                    <li>Community assistance</li>
-                    <li>Staff coordination</li>
-                </ul>
-
-            </div>
-
-
-            <!-- VIOLENCE DISTRICT -->
-
-            <div class="moderation-card">
-
-                <h3>Violence District</h3>
-
-                <div class="role">
-                    Former Moderator · 1 Year
-                </div>
-
-                <p>
-                    Former moderator for Violence District on Roblox,
-                    with experience handling player behavior,
-                    moderation situations, community reports, and
-                    enforcing established server and game rules.
-                </p>
-
-                <ul>
-                    <li>Player reports</li>
-                    <li>Rule enforcement</li>
-                    <li>Moderation decisions</li>
-                    <li>Community support</li>
-                    <li>Staff communication</li>
-                </ul>
-
-            </div>
-
-
-            <!-- DA HOOD REMAKES -->
-
-            <div class="moderation-card">
-
-                <h3>Da Hood Remakes</h3>
-
-                <div class="role">
-                    Moderation & Staffing
-                </div>
-
-                <p>
-                    Experience staffing and moderating communities
-                    surrounding Da Hood remake projects, including
-                    player management, community enforcement, and
-                    maintaining organized environments.
-                </p>
-
-                <ul>
-                    <li>Community moderation</li>
-                    <li>Player management</li>
-                    <li>Rule enforcement</li>
-                    <li>Reports & support</li>
-                    <li>Staff responsibilities</li>
-                </ul>
-
-            </div>
-
-
-            <!-- GENERAL -->
-
-            <div class="moderation-card">
-
-                <h3>Community Management</h3>
-
-                <div class="role">
-                    6+ Years Experience
-                </div>
-
-                <p>
-                    Beyond individual games, I've spent years
-                    moderating and staffing Discord communities and
-                    online gaming communities.
-                </p>
-
-                <ul>
-                    <li>Discord moderation</li>
-                    <li>Ticket support</li>
-                    <li>Conflict resolution</li>
-                    <li>Appeal handling</li>
-                    <li>Staff communication</li>
-                    <li>Community management</li>
-                </ul>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- PROJECTS -->
-
-    <section id="projects">
-
-        <div class="section-header">
-
-            <div>
-                <div class="section-number">04 / PROJECTS</div>
-                <h2 class="section-title">What I'm building.</h2>
-            </div>
-
-            <p class="section-description">
-                Projects where I've applied programming,
-                systems engineering, graphics, UI, moderation,
-                and creative direction.
-            </p>
-
-        </div>
-
-
-        <div class="projects">
-
-            <!-- FAULTLINE -->
-
-            <article class="project">
-
-                <div class="project-top">
-
-                    <span class="project-tag">
-                        Roblox · Tactical FPS
-                    </span>
-
-                    <h3>FAULTLINE</h3>
-
-                    <p>
-                        A fast-paced tactical FPS inspired by games
-                        like Rainbow Six Siege. My work on FAULTLINE
-                        includes practical game programming, modular
-                        gameplay architecture, multiplayer systems,
-                        weapons, loadouts, queues, UI, anti-cheat
-                        concepts, and server-authoritative gameplay.
-
-                        I also contributed to the game's graphics,
-                        including menu icons, interface assets,
-                        UI graphics, and other visual elements used
-                        throughout the game.
-                    </p>
-
-                </div>
-
-                <div class="project-bottom">
-                    <span>Development Project</span>
-                    <span>01</span>
-                </div>
-
-            </article>
-
-
-            <!-- BEYOND THE BITE -->
-
-            <article class="project">
-
-                <div class="project-top">
-
-                    <span class="project-tag">
-                        Roblox · Asymmetrical Horror
-                    </span>
-
-                    <h3>Beyond the Bite</h3>
-
-                    <p>
-                        An upcoming asymmetrical, round-based survival
-                        horror experience for Roblox, inspired by
-                        Five Nights at Freddy's and other survival
-                        horror experiences.
-
-                        Beyond the Bite places players into an
-                        unsettling environment where Survivors must
-                        work together, complete objectives, manage
-                        resources, and survive encounters against
-                        a powerful opposing Performer.
-
-                        The experience features distinct playable
-                        characters, unique abilities, character-specific
-                        animations, atmospheric environments, and
-                        gameplay designed around tension, teamwork,
-                        strategy, and replayability.
-
-                        My development work includes designing and
-                        programming the game's core systems, including
-                        round management, player roles, movement,
-                        stamina, objectives, interaction systems,
-                        character abilities, animations, audio,
-                        and multiplayer architecture.
-
-                        I'm also responsible for the game's creative
-                        direction, gameplay design, development
-                        planning, and coordinating contributors
-                        involved in bringing the project together.
-
-                        The project is currently in development,
-                        with ongoing work focused on building,
-                        refining, and testing its core experience.
-                    </p>
-
-                </div>
-
-                <div class="project-bottom">
-                    <span>In Development · Pre-Alpha</span>
-                    <span>02</span>
-                </div>
-
-            </article>
-
-        </div>
-
-    </section>
-
-
-    <!-- MUSIC -->
-
-    <section id="music">
-
-        <div class="section-header">
-
-            <div>
-                <div class="section-number">05 / MUSIC</div>
-                <h2 class="section-title">Made with sound.</h2>
-            </div>
-
-            <p class="section-description">
-                Music, production, vocals, experimentation,
-                and sound design.
-            </p>
-
-        </div>
-
-
-        <div class="music-card">
-
-            <div class="music-info">
-
-                <span class="project-tag">
-                    Music Project
-                </span>
-
-                <h3>SHINIGAMI!</h3>
-
-                <p>
-                    An experimental music project from snortraps,
-                    exploring darker themes, atmospheric production,
-                    hip-hop, hoodtrap, jerk, and other sounds.
-                </p>
-
-            </div>
-
-            <a
-                href="https://open.spotify.com/artist/4iWxq1JbrPjAhmK1pAb5kl"
-                class="button primary music-button"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Listen to my music →
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <!-- SKILLS -->
-
-    <section id="skills">
-
-        <div class="section-header">
-
-            <div>
-                <div class="section-number">06 / SKILLS</div>
-                <h2 class="section-title">What I use.</h2>
-            </div>
-
-            <p class="section-description">
-                Programming languages, development technologies,
-                graphics, moderation, and creative tools.
-            </p>
-
-        </div>
-
-
-        <div class="skills">
-
-            <!-- PROGRAMMING -->
-
-            <div class="skill-category">
-
-                <h3>Programming</h3>
-
-                <div class="skill-list">
-                    <span class="skill">Luau</span>
-                    <span class="skill">Python</span>
-                    <span class="skill">C++</span>
-                    <span class="skill">CSS</span>
-                    <span class="skill">HTML</span>
-                </div>
-
-            </div>
-
-
-            <!-- GAME DEVELOPMENT -->
-
-            <div class="skill-category">
-
-                <h3>Game Development</h3>
-
-                <div class="skill-list">
-                    <span class="skill">Roblox Studio</span>
-                    <span class="skill">Modular Systems</span>
-                    <span class="skill">Anti-Cheat</span>
-                    <span class="skill">Networking</span>
-                    <span class="skill">Gameplay Systems</span>
-                    <span class="skill">Server Architecture</span>
-                    <span class="skill">UI Systems</span>
-                </div>
-
-            </div>
-
-
-            <!-- GRAPHICS -->
-
-            <div class="skill-category">
-
-                <h3>Graphics & Design</h3>
-
-                <div class="skill-list">
-                    <span class="skill">6 Years Experience</span>
-                    <span class="skill">Game Graphics</span>
-                    <span class="skill">UI Graphics</span>
-                    <span class="skill">Menu Icons</span>
-                    <span class="skill">Digital Art</span>
-                    <span class="skill">Visual Direction</span>
-                </div>
-
-            </div>
-
-
-            <!-- MODERATION -->
-
-            <div class="skill-category">
-
-                <h3>Moderation & Community</h3>
-
-                <div class="skill-list">
-                    <span class="skill">6 Years Experience</span>
-                    <span class="skill">Game Moderation</span>
-                    <span class="skill">Discord Moderation</span>
-                    <span class="skill">Community Management</span>
-                    <span class="skill">Ticket Support</span>
-                    <span class="skill">Rule Enforcement</span>
-                    <span class="skill">Appeals</span>
-                    <span class="skill">Conflict Resolution</span>
-                </div>
-
-            </div>
-
-
-            <!-- ARCHITECTURE -->
-
-            <div class="skill-category">
-
-                <h3>Architecture</h3>
-
-                <div class="skill-list">
-                    <span class="skill">Modular Architecture</span>
-                    <span class="skill">Client/Server</span>
-                    <span class="skill">RemoteEvents</span>
-                    <span class="skill">RemoteFunctions</span>
-                    <span class="skill">State Management</span>
-                    <span class="skill">System Design</span>
-                </div>
-
-            </div>
-
-
-            <!-- CREATIVE -->
-
-            <div class="skill-category">
-
-                <h3>Creative</h3>
-
-                <div class="skill-list">
-                    <span class="skill">Music Production</span>
-                    <span class="skill">Sound Design</span>
-                    <span class="skill">Audio Editing</span>
-                    <span class="skill">Game Design</span>
-                    <span class="skill">UI Design</span>
-                    <span class="skill">Visual Direction</span>
-                </div>
-
-            </div>
-
-
-            <!-- TOOLS -->
-
-            <div class="skill-category">
-
-                <h3>Tools & Production</h3>
-
-                <div class="skill-list">
-                    <span class="skill">Roblox Studio</span>
-                    <span class="skill">GitHub</span>
-                    <span class="skill">Figma</span>
-                    <span class="skill">FL Studio</span>
-                    <span class="skill">BandLab</span>
-                    <span class="skill">Discord</span>
-                    <span class="skill">Debugging</span>
-                    <span class="skill">Version Control</span>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- CONTACT -->
-
-    <section id="contact" class="contact">
-
-        <div class="section-number">
-            07 / CONTACT
-        </div>
-
-        <h2>
-            Let's build<br>
-            something.
-        </h2>
-
-        <p>
-            Interested in collaborating, working together,
-            discussing a project, commissioning graphics,
-            staffing, listening to my music, or just connecting?
-        </p>
-
-        <div class="socials">
-
-            <a
-                href="https://github.com/charimchar-sys"
-                class="button"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                GitHub
-            </a>
-
-            <a
-                href="https://www.roblox.com/users/11158327118/profile"
-                class="button"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Roblox
-            </a>
-
-            <a
-                href="https://discord.gg/flt"
-                class="button"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Discord
-            </a>
-
-            <a
-                href="https://m.youtube.com/@snortraps?ra=m"
-                class="button"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                YouTube
-            </a>
-
-            <a
-                href="https://open.spotify.com/artist/4iWxq1JbrPjAhmK1pAb5kl"
-                class="button"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Spotify
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <!-- FOOTER -->
-
-    <footer>
-
-        <span>
-            © 2026 snortraps
-        </span>
-
-        <span>
-            Built from scratch.
-        </span>
-
-    </footer>
-
+<nav>
+<a href="#" class="logo">snortraps<span>.</span></a>
+<ul class="nav-links">
+<li><a href="#about">About</a></li><li><a href="#experience">Development</a></li><li><a href="#moderation">Moderation</a></li><li><a href="#projects">Projects</a></li><li><a href="#music">Music</a></li><li><a href="#skills">Skills</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<header class="hero"><div class="hero-content">
+<div class="eyebrow">Developer · Graphics Artist · Moderator · Creator</div>
+<h1>snortraps<span>.</span></h1>
+<p class="hero-description">Independent developer, graphics artist, and community staff member with 3+ years of programming experience, 6 years of graphics experience, and 6 years of staffing and moderation experience across games and Discord communities.</p>
+<div class="buttons"><a href="#projects" class="button primary">View my work</a><a href="#contact" class="button">Get in touch</a></div>
+</div></header>
+
+<section id="about">
+<div class="section-header"><div><div class="section-number">01 / ABOUT</div><h2 class="section-title">Who I am.</h2></div><p class="section-description">A developer, graphics artist, moderator, and creator combining programming, game development, visual design, community management, and creative technology.</p></div>
+<div class="about-grid">
+<div class="about-text">
+<p>I'm <strong>snortraps</strong>, an independent developer, graphics artist, moderator, and creator with over three years of computer programming experience and approximately six years of graphics experience.</p>
+<p>My strongest practical development experience comes from building multiplayer Roblox experiences and developing systems that have to work together in real production environments.</p>
+<p>Rather than only learning programming through isolated exercises, I've spent significant time applying it to actual projects — debugging systems, designing architectures, handling client/server communication, developing gameplay mechanics, implementing security systems, and improving projects as they grow.</p>
+<p>I primarily work with <strong>Luau</strong>, while also programming with <strong>Python</strong>, <strong>CSS</strong>, and <strong>C++</strong>.</p>
+<p>Alongside programming, I've spent around <strong>6 years working with graphics</strong>, creating visual assets, UI elements, menu icons, interfaces, and other digital artwork for games and online projects.</p>
+<p>I've also spent approximately <strong>6 years staffing and moderating games and Discord communities</strong>, giving me experience with community management, rule enforcement, support, conflict resolution, and handling moderation situations.</p>
+</div>
+<div class="facts">
+<div class="fact"><h3>3+ Years</h3><p>Computer programming experience</p></div>
+<div class="fact"><h3>6 Years</h3><p>Graphics & digital art experience</p></div>
+<div class="fact"><h3>6 Years</h3><p>Staffing & moderation experience</p></div>
+<div class="fact"><h3>Luau</h3><p>Primary development language</p></div>
+<div class="fact"><h3>Game Development</h3><p>Practical multiplayer development</p></div>
+<div class="fact"><h3>Community</h3><p>Game & Discord moderation</p></div>
+</div></div></section>
+
+<section id="experience">
+<div class="section-header"><div><div class="section-number">02 / DEVELOPMENT</div><h2 class="section-title">How I develop.</h2></div><p class="section-description">Practical experience gained from building, maintaining, designing, and improving real projects.</p></div>
+<div class="experience">
+<div class="experience-card"><h3>Modular Systems</h3><p>I design systems around reusable modules instead of putting entire features into large, difficult-to-maintain scripts.</p><ul><li>Reusable ModuleScripts</li><li>Separated gameplay systems</li><li>Configurable components</li><li>Maintainable code structure</li><li>Scalable feature architecture</li></ul></div>
+<div class="experience-card"><h3>Anti-Cheat & Security</h3><p>I've worked with multiplayer security and anti-cheat concepts, focusing on server-side validation and reducing the amount of trust placed in the client.</p><ul><li>Server-side validation</li><li>RemoteEvent security</li><li>Suspicious behavior detection</li><li>Client/server trust boundaries</li><li>Exploit-resistant gameplay systems</li></ul></div>
+<div class="experience-card"><h3>Multiplayer Architecture</h3><p>Building multiplayer games has given me practical experience working with client/server communication and designing systems that remain authoritative on the server.</p><ul><li>RemoteEvents</li><li>RemoteFunctions</li><li>Server-authoritative gameplay</li><li>Player state management</li><li>Round and match systems</li></ul></div>
+<div class="experience-card"><h3>Gameplay Engineering</h3><p>I've built and maintained interconnected gameplay systems including weapons, loadouts, movement, rounds, queues, objectives, UI, and other mechanics.</p><ul><li>Weapon systems</li><li>Loadout systems</li><li>Round management</li><li>Queue systems</li><li>Gameplay UI</li></ul></div>
+<div class="experience-card"><h3>Graphics & UI Design</h3><p>I've been creating graphics and digital artwork for around six years, with practical experience creating assets for games and online projects.</p><ul><li>Game UI graphics</li><li>Menu icons</li><li>Interface assets</li><li>Digital artwork</li><li>Visual direction</li></ul></div>
+<div class="experience-card"><h3>FAULTLINE — Graphics</h3><p>Alongside development on FAULTLINE, I worked on the game's visual assets and interface graphics, contributing graphics used throughout the game's menus and systems.</p><ul><li>Menu icons</li><li>Game interface graphics</li><li>UI assets</li><li>Visual consistency</li><li>Graphic asset production</li></ul></div>
+</div></section>
+
+<section id="moderation">
+<div class="section-header"><div><div class="section-number">03 / MODERATION</div><h2 class="section-title">Community experience.</h2></div><p class="section-description">Six years of experience staffing and moderating Roblox games and Discord communities.</p></div>
+<div class="moderation">
+<div class="moderation-summary"><h3>6+ Years of Staffing & Moderation</h3><p>I've been involved in staffing and moderating games and Discord communities for approximately six years. My experience includes enforcing community rules, handling reports and tickets, resolving conflicts, assisting players, reviewing situations, and helping maintain organized and welcoming communities.</p></div>
+<div class="moderation-card"><h3>Convergence</h3><div class="role">Former Moderator · 1 Year</div><p>Served as a moderator for Convergence on Roblox, gaining experience handling community moderation, player reports, rule enforcement, and day-to-day staff responsibilities.</p><ul><li>Player moderation</li><li>Rule enforcement</li><li>Reports & investigations</li><li>Community assistance</li><li>Staff coordination</li></ul></div>
+<div class="moderation-card"><h3>Violence District</h3><div class="role">Former Moderator · 1 Year</div><p>Former moderator for Violence District on Roblox, with experience handling player behavior, moderation situations, community reports, and enforcing established server and game rules.</p><ul><li>Player reports</li><li>Rule enforcement</li><li>Moderation decisions</li><li>Community support</li><li>Staff communication</li></ul></div>
+<div class="moderation-card"><h3>Ex Rap Zone</h3><div class="role">Former Moderator · 1 Year</div><p>Previously served as a moderator for Rap Zone, contributing to community moderation, player support, rule enforcement, and maintaining community standards.</p><ul><li>Community moderation</li><li>Rule enforcement</li><li>Player reports</li><li>Conflict resolution</li><li>Staff communication</li></ul></div>
+<div class="moderation-card"><h3>Da Hood Remakes</h3><div class="role">Moderation & Staffing</div><p>Experience staffing and moderating communities surrounding Da Hood remake projects, including player management, community enforcement, and maintaining organized environments.</p><ul><li>Community moderation</li><li>Player management</li><li>Rule enforcement</li><li>Reports & support</li><li>Staff responsibilities</li></ul></div>
+<div class="moderation-card"><h3>Community Management</h3><div class="role">6+ Years Experience</div><p>Beyond individual games, I've spent years moderating and staffing Discord communities and online gaming communities.</p><ul><li>Discord moderation</li><li>Ticket support</li><li>Conflict resolution</li><li>Appeal handling</li><li>Staff communication</li><li>Community management</li></ul></div>
+</div></section>
+
+<section id="projects">
+<div class="section-header"><div><div class="section-number">04 / PROJECTS</div><h2 class="section-title">What I'm building.</h2></div><p class="section-description">Projects where I've applied programming, systems engineering, graphics, UI, moderation, and creative direction.</p></div>
+<div class="projects">
+<article class="project"><div><span class="project-tag">Roblox · Tactical FPS</span><h3>FAULTLINE</h3><p>A fast-paced tactical FPS inspired by games like Rainbow Six Siege. My work includes practical game programming, modular gameplay architecture, multiplayer systems, weapons, loadouts, queues, UI, anti-cheat concepts, and server-authoritative gameplay. I also contribute to graphics, including menu icons, interface assets, and other visual elements used throughout the game.</p></div><div class="project-bottom"><span>Development Project</span><span>01</span></div></article>
+<article class="project"><div><span class="project-tag">Roblox · Asymmetrical Horror</span><h3>Beyond the Bite</h3><p>An upcoming asymmetrical, round-based survival horror experience for Roblox, inspired by Five Nights at Freddy's and other survival horror experiences. Survivors work together, complete objectives, and survive encounters against a powerful opposing Performer. My work includes core systems such as round management, player roles, movement, stamina, objectives, interaction systems, character abilities, animations, audio, multiplayer architecture, creative direction, and development planning.</p></div><div class="project-bottom"><span>In Development · Pre-Alpha</span><span>02</span></div></article>
+</div></section>
+
+<section id="music">
+<div class="section-header"><div><div class="section-number">05 / MUSIC</div><h2 class="section-title">Made with sound.</h2></div><p class="section-description">Music, production, vocals, experimentation, and sound design.</p></div>
+<div class="music-card"><div class="music-info"><span class="project-tag">Music Project</span><h3>SHINIGAMI!</h3><p>An experimental music project from snortraps, exploring darker themes, atmospheric production, hip-hop, hoodtrap, jerk, and other sounds.</p></div><a href="https://open.spotify.com/artist/4iWxq1JbrPjAhmK1pAb5kl" class="button primary music-button" target="_blank" rel="noopener noreferrer">Listen to my music →</a></div>
+</section>
+
+<section id="skills">
+<div class="section-header"><div><div class="section-number">06 / SKILLS</div><h2 class="section-title">What I use.</h2></div><p class="section-description">Programming languages, development technologies, graphics, moderation, and creative tools.</p></div>
+<div class="skills">
+<div class="skill-category"><h3>Programming</h3><div class="skill-list"><span class="skill">Luau</span><span class="skill">Python</span><span class="skill">C++</span><span class="skill">CSS</span><span class="skill">HTML</span></div></div>
+<div class="skill-category"><h3>Game Development</h3><div class="skill-list"><span class="skill">Roblox Studio</span><span class="skill">Modular Systems</span><span class="skill">Anti-Cheat</span><span class="skill">Networking</span><span class="skill">Gameplay Systems</span><span class="skill">Server Architecture</span><span class="skill">UI Systems</span></div></div>
+<div class="skill-category"><h3>Graphics & Design</h3><div class="skill-list"><span class="skill">6 Years Experience</span><span class="skill">Game Graphics</span><span class="skill">UI Graphics</span><span class="skill">Menu Icons</span><span class="skill">Digital Art</span><span class="skill">Visual Direction</span></div></div>
+<div class="skill-category"><h3>Moderation & Community</h3><div class="skill-list"><span class="skill">6 Years Experience</span><span class="skill">Game Moderation</span><span class="skill">Discord Moderation</span><span class="skill">Community Management</span><span class="skill">Ticket Support</span><span class="skill">Rule Enforcement</span><span class="skill">Appeals</span><span class="skill">Conflict Resolution</span></div></div>
+<div class="skill-category"><h3>Architecture</h3><div class="skill-list"><span class="skill">Modular Architecture</span><span class="skill">Client/Server</span><span class="skill">RemoteEvents</span><span class="skill">RemoteFunctions</span><span class="skill">State Management</span><span class="skill">System Design</span></div></div>
+<div class="skill-category"><h3>Creative</h3><div class="skill-list"><span class="skill">Music Production</span><span class="skill">Sound Design</span><span class="skill">Audio Editing</span><span class="skill">Game Design</span><span class="skill">UI Design</span><span class="skill">Visual Direction</span></div></div>
+<div class="skill-category"><h3>Tools & Production</h3><div class="skill-list"><span class="skill">Roblox Studio</span><span class="skill">GitHub</span><span class="skill">Figma</span><span class="skill">FL Studio</span><span class="skill">BandLab</span><span class="skill">Discord</span><span class="skill">Debugging</span><span class="skill">Version Control</span></div></div>
+</div></section>
+
+<section id="reviews">
+<div class="section-header"><div><div class="section-number">07 / TESTIMONIALS</div><h2 class="section-title">What people say.</h2></div><p class="section-description">Feedback and recommendations from people I've worked with across gaming communities and development projects.</p></div>
+<div class="reviews-grid">
+<article class="review-card"><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Snort has been a great manager with my gaming community. I would definitely recommend him if you want a professional organized gaming community.”</blockquote><div class="review-author"><div class="review-avatar">BZ</div><div><h3>BZ</h3><span>Game & Community Owner</span></div></div><div class="review-rating">5 / 5 Stars</div></article>
+</div>
+<div class="review-submit">
+<div class="review-submit-heading"><span class="project-tag">COMMUNITY FEEDBACK</span><h3>Worked with me?</h3><p>If we've worked together in a game, development project, or community, you're welcome to leave a review about your experience.</p></div>
+<form class="review-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+<div class="review-input-group"><label for="review-name">Your name</label><input id="review-name" type="text" name="name" placeholder="Your name or username" maxlength="60" required></div>
+<div class="review-input-group"><label for="review-community">Game / Community</label><input id="review-community" type="text" name="community" placeholder="Where did we work together?" maxlength="100" required></div>
+<div class="review-input-group"><label for="review-rating">Your rating</label><select id="review-rating" name="rating" required><option value="">Select a rating</option><option value="5">★★★★★ - Excellent</option><option value="4">★★★★ - Very Good</option><option value="3">★★★ - Good</option><option value="2">★★ - Fair</option><option value="1">★ - Poor</option></select></div>
+<div class="review-input-group"><label for="review-message">Your review</label><textarea id="review-message" name="review" placeholder="Tell people about your experience working with me..." maxlength="1000" rows="5" required></textarea></div>
+<input type="hidden" name="_subject" value="New Portfolio Review Submission">
+<button type="submit" class="button primary">Submit Review →</button>
+<p class="review-disclaimer">Submissions are sent for review before being published on the portfolio. Reviews are not automatically published.</p>
+</form>
+</div></section>
+
+<section id="contact" class="contact">
+<div class="section-number">08 / CONTACT</div>
+<h2>Let's build<br>something.</h2>
+<p>Interested in collaborating, working together, discussing a project, commissioning graphics, staffing, listening to my music, or just connecting?</p>
+<div class="socials">
+<a href="https://github.com/charimchar-sys" class="button" target="_blank" rel="noopener noreferrer">GitHub</a>
+<a href="https://www.roblox.com/users/11158327118/profile" class="button" target="_blank" rel="noopener noreferrer">Roblox</a>
+<a href="https://discord.gg/flt" class="button" target="_blank" rel="noopener noreferrer">Discord</a>
+<a href="https://m.youtube.com/@snortraps?ra=m" class="button" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://open.spotify.com/artist/4iWxq1JbrPjAhmK1pAb5kl" class="button" target="_blank" rel="noopener noreferrer">Spotify</a>
+</div></section>
+<footer><span>© 2026 snortraps</span><span>Built from scratch.</span></footer>
 </body>
 </html>
